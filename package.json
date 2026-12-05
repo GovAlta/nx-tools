@@ -35,7 +35,7 @@
     "@nx/devkit": "23.2.1",
     "json-schema-to-typescript": "^13.0.1",
     "marked": "~15.0.12",
-    "mermaid": "~11.16.1",
+    "mermaid": "~12.4.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-is": "19.2.8",
