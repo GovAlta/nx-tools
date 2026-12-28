@@ -118,8 +118,12 @@ export default async function (host: Tree, options: Schema) {
   addDependenciesToPackageJson(
     host,
     {
-      '@abgov/adsp-service-sdk': '^2.23.0',
-      '@asteasolutions/zod-to-openapi': '^7.3.4',
+      // The generated routes pass the app's own zod schemas to the SDK's
+      // createValidationHandler, so the app and the SDK must share one zod major:
+      // 2.35.0 is the first SDK release on zod ^4 (2.34.x and earlier are on ^3).
+      '@abgov/adsp-service-sdk': '^2.35.0',
+      // ^9.2.0 is the first zod-to-openapi release supporting zod >= 4.0.6.
+      '@asteasolutions/zod-to-openapi': '^9.2.0',
       compression: '^1.8.1',
       ...(normalizedOptions.cors ? { cors: '^2.8.5' } : {}),
       dotenv: '^16.4.7',
@@ -127,7 +131,8 @@ export default async function (host: Tree, options: Schema) {
       helmet: '^8.0.0',
       passport: '^0.7.0',
       'passport-anonymous': '^1.0.1',
-      zod: '^3.0.0',
+      // Same floor as @abgov/adsp-service-sdk's own zod range, so npm dedupes to one copy.
+      zod: '^4.6.7',
       // ^0.45.2, not ^0.44.0: CVE-2026-39356 (GHSA-gpj5-g38j-94v9, high) — sql.identifier()/.as()
       // didn't escape embedded quote delimiters before 0.45.2, allowing SQL injection through
       // identifier/alias construction built from untrusted input. Fixed upstream in 0.45.2; every
